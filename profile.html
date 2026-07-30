@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background:#f5f7fa;
+}
+
+.navbar{
+background:#1f3b5b;
+}
+
+.card{
+border:none;
+border-radius:15px;
+}
+
+.profile-img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.btn-bank{
+background:#1f3b5b;
+color:white;
+}
+
+.btn-bank:hover{
+background:#294d73;
+color:white;
+}
+
+footer{
+background:#1f3b5b;
+color:white;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<a class="navbar-brand fw-bold">🏦 ABC Bank</a>
+<a href="/customer_dashboard" class="btn btn-light btn-sm">Dashboard</a>
+</div>
+</nav>
+
+<div class="container mt-5">
+<div class="card shadow">
+<div class="card-body">
+
+<div class="text-center mb-4">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="profile-img">
+
+<h3 class="mt-3">{{ customer.name }}</h3>
+
+<p class="text-secondary">
+Customer ID : {{ customer.customer_id }}
+</p>
+</div>
+
+<form>
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Full Name</label>
+<input type="text"
+class="form-control"
+value="{{ customer.name }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Email</label>
+<input type="email"
+class="form-control"
+value="{{ customer.email }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Mobile</label>
+<input type="text"
+class="form-control"
+value="{{ customer.phone }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Date of Birth</label>
+<input type="date"
+class="form-control"
+value="{{ customer.dob }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Gender</label>
+<input type="text"
+class="form-control"
+value="{{ customer.gender }}">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Account Type</label>
+<input type="text"
+class="form-control"
+value="{{ customer.account_type }}">
+</div><div class="col-12 mb-3">
+<label>Address</label>
+<textarea class="form-control" rows="3">{{ customer.address }}</textarea>
+</div>
+
+</div>
+
+<div class="row">
+<div class="col-md-6 d-grid">
+<button class="btn btn-bank">Update Profile</button>
+</div>
+
+<div class="col-md-6 d-grid">
+<button class="btn btn-outline-secondary">Change Password</button>
+</div>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+<footer class="text-center p-3">
+© 2026 ABC Bank
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bill Payment</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f5f7fa;
+}
+
+.navbar{
+background:#1f3b5b;
+}
+
+.card{
+border:none;
+border-radius:15px;
+}
+
+.btn-bank{
+background:#1f3b5b;
+color:white;
+}
+
+.btn-bank:hover{
+background:#294d73;
+color:white;
+}
+
+footer{
+background:#1f3b5b;
+color:white;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold">
+🏦 ABC Bank
+</a>
+
+<a href="/customer_dashboard" class="btn btn-light btn-sm">
+Dashboard
+</a>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<h2 class="mb-4">
+
+Bill Payment
+
+</h2>
+
+<div class="card shadow mb-4">
+
+<div class="card-body">
+
+
+
+<form action="/billpayment" method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label>Bill Type</label>
+
+<select class="form-select" name="bill_type">
+
+<option>Electricity</option>
+<option>Water</option>
+<option>Gas</option>
+<option>Internet</option>
+<option>Mobile Recharge</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Consumer Number</label>
+
+<input type="text" name="consumer_number" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Provider</label>
+
+ 
+<input type="text" name="provider" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Amount</label>
+
+
+<input type="number" name="amount" class="form-control">
+
+</div>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-bank">
+
+Pay Bill
+
+</button>
+
+</div>
+
+
+</form>
+
+</div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-white">
+
+<h5>
+
+Recent Bill Payments
+
+</h5>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered table-hover">
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Bill Type</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for bill in bills %}
+
+<tr>
+
+<td>{{bill.payment_date}}</td>
+
+<td>{{bill.bill_type}}</td>
+
+<td>₹{{bill.amount}}</td>
+
+<td>
+
+<span class="badge bg-success">
+
+{{bill.status}}
+
+</span>
+
+</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+
+<td colspan="4" class="text-center">
+
+No Bill Payments Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<footer class="text-center p-3">
+
+© 2026 ABC Bank
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
